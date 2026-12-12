@@ -1,0 +1,44 @@
+---
+import licenseText from '../../LICENSE?raw';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/paths.ts';
+
+const homeUrl = withBase('/');
+---
+
+<BaseLayout
+  title="Apache License 2.0 · RiviHub"
+  description="Texto oficial de Apache License 2.0 aplicable al portal RiviHub."
+  currentPage="license"
+>
+  <section class="detail-section" aria-labelledby="licencia-titulo">
+    <div class="container">
+      <a class="btn btn-secondary back-link" href={homeUrl}>
+        <span aria-hidden="true">←</span> Volver al inicio
+      </a>
+
+      <div class="detail-header">
+        <p class="eyebrow">LICENCIA DEL PORTAL</p>
+        <h1 id="licencia-titulo" class="detail-title">Apache License 2.0</h1>
+        <p class="detail-description">
+          Esta licencia aplica al sitio web de RiviHub. La licencia de cada aplicación del ecosistema
+          se define en su propio repositorio.
+        </p>
+      </div>
+
+      <div class="license-card">
+        <p class="license-meta">
+          Referencia oficial:{' '}
+          <a
+            href="https://www.apache.org/licenses/LICENSE-2.0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            https://www.apache.org/licenses/LICENSE-2.0 ↗
+          </a>
+        </p>
+        <pre class="license-text">{licenseText}</pre>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

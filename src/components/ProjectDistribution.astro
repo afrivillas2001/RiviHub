@@ -1,0 +1,44 @@
+---
+import type { ProjectAccent } from '../data/catalog.ts';
+import { getDistributionRows, type DistributionMetadata } from '../utils/projectView.ts';
+
+export interface Props {
+  project: DistributionMetadata & { readonly accent: ProjectAccent };
+}
+
+const { project } = Astro.props;
+const rows = getDistributionRows(project);
+---
+
+<section class="distribution-card" data-accent={project.accent} aria-labelledby="distribucion-titulo">
+  <h2 id="distribucion-titulo" class="distribution-heading">Código e instalación</h2>
+  <dl class="distribution-list">
+    {
+      rows.map((row) => (
+        <div class="distribution-row">
+          <dt class="distribution-term">{row.label}</dt>
+          <dd class="distribution-value">
+            {row.kind === 'link' ? (
+              <a
+                class="distribution-link"
+                href={row.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {row.text} <span aria-hidden="true">↗</span>
+              </a>
+            ) : row.kind === 'platforms' ? (
+              <ul class="platform-list">
+                {row.platforms.map((platform) => (
+                  <li class="platform-badge">{platform}</li>
+                ))}
+              </ul>
+            ) : (
+              <span class="distribution-status">{row.text}</span>
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

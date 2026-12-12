@@ -1,0 +1,29 @@
+---
+import { catalogPath, withBase } from '../utils/paths.ts';
+
+export interface Props {
+  currentPage?: 'home' | 'project' | 'license';
+}
+
+const { currentPage = 'home' } = Astro.props;
+const homeUrl = withBase('/');
+const catalogUrl = catalogPath();
+---
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a class="brand-link" href={homeUrl}>RiviHub</a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a
+          class="nav-link"
+          href={homeUrl}
+          aria-current={currentPage === 'home' ? 'page' : undefined}
+        >
+          Inicio
+        </a>
+        <a class="nav-link nav-link--accent" href={catalogUrl}>Proyectos</a>
+      </nav>
+    </div>
+  </div>
+</header>

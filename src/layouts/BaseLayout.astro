@@ -1,0 +1,34 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { withBase } from '../utils/paths.ts';
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  currentPage?: 'home' | 'project' | 'license';
+}
+
+const { title, description, currentPage = 'home' } = Astro.props;
+const faviconUrl = withBase('/favicon.svg');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={faviconUrl} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <Header currentPage={currentPage} />
+    <main id="contenido-principal">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

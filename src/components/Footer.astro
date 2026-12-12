@@ -1,0 +1,16 @@
+---
+import { withBase } from '../utils/paths.ts';
+
+const licenseUrl = withBase('/licencia/');
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">RiviHub</span>
+      <a class="footer-license-link" href={licenseUrl}>
+        Apache License 2.0 <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</footer>

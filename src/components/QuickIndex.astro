@@ -1,0 +1,26 @@
+---
+import type { Project } from '../data/catalog.ts';
+import { projectPath } from '../utils/paths.ts';
+
+export interface Props {
+  projects: readonly Pick<Project, 'slug' | 'name' | 'accent'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+<aside class="quick-index-card" aria-labelledby="catalogo-rivi-titulo">
+  <p id="catalogo-rivi-titulo" class="eyebrow">CATÁLOGO RIVI</p>
+  <ul class="quick-index-list">
+    {
+      projects.map((project) => (
+        <li class="quick-index-item" data-accent={project.accent}>
+          <a class="quick-index-link" href={projectPath(project.slug)}>
+            <span class="quick-index-name">{project.name}</span>
+            <span class="quick-index-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</aside>

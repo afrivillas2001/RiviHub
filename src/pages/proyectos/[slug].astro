@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectDistribution from '../../components/ProjectDistribution.astro';
+import type { Project } from '../../data/catalog.ts';
+import { projects } from '../../data/projects.ts';
+import { catalogPath } from '../../utils/paths.ts';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+export interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const backUrl = catalogPath();
+---
+
+<BaseLayout
+  title={`${project.name} · RiviHub`}
+  description={`${project.name}: ${project.description}`}
+  currentPage="project"
+>
+  <section class="detail-section" data-accent={project.accent} aria-labelledby="proyecto-titulo">
+    <div class="container">
+      <a class="btn btn-secondary back-link" href={backUrl}>
+        <span aria-hidden="true">←</span> Volver al catálogo
+      </a>
+
+      <div class="detail-header">
+        <p class="eyebrow eyebrow--project">{project.category}</p>
+        <h1 id="proyecto-titulo" class="detail-title">{project.name}</h1>
+        <p class="detail-description">{project.description}</p>
+      </div>
+
+      <ProjectDistribution project={project} />
+    </div>
+  </section>
+</BaseLayout>

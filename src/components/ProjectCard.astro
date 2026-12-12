@@ -1,0 +1,22 @@
+---
+import type { Project } from '../data/catalog.ts';
+import { projectPath } from '../utils/paths.ts';
+
+export interface Props {
+  project: Pick<Project, 'slug' | 'name' | 'description' | 'category' | 'accent'>;
+}
+
+const { project } = Astro.props;
+const projectUrl = projectPath(project.slug);
+---
+
+<article class="project-card" data-accent={project.accent}>
+  <p class="eyebrow eyebrow--project">{project.category}</p>
+  <h3 class="project-card-title">
+    <a class="project-card-title-link" href={projectUrl}>{project.name}</a>
+  </h3>
+  <p class="project-card-description">{project.description}</p>
+  <a class="btn btn-secondary project-card-cta" href={projectUrl}>
+    Ver proyecto <span aria-hidden="true">→</span>
+  </a>
+</article>

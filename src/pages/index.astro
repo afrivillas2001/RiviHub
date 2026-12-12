@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuickIndex from '../components/QuickIndex.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects.ts';
+import { catalogPath, catalogSectionId } from '../utils/paths.ts';
+
+const catalogHref = catalogPath();
+---
+
+<BaseLayout
+  title="RiviHub · Aplicaciones del ecosistema Rivi"
+  description="Explora los proyectos personales de Rivi y encuentra su código fuente y opciones de instalación."
+  currentPage="home"
+>
+  <section class="hero-section" aria-labelledby="hero-titulo">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">SOFTWARE DE CÓDIGO ABIERTO</p>
+          <h1 id="hero-titulo" class="hero-title">Aplicaciones del ecosistema Rivi.</h1>
+          <p class="hero-subtitle">
+            Explora los proyectos personales de Rivi y encuentra su código fuente y opciones de
+            instalación.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href={catalogHref}>
+              Explorar proyectos <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+        <QuickIndex projects={projects} />
+      </div>
+    </div>
+  </section>
+
+  <section id={catalogSectionId} class="catalog-section" aria-labelledby="proyectos-titulo">
+    <div class="container">
+      <div class="catalog-inner">
+        <h2 id="proyectos-titulo" class="section-heading">Proyectos</h2>
+        <div class="projects-grid">
+          {projects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
